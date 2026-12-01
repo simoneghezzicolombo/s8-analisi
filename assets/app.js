@@ -235,9 +235,10 @@ function responsiveLayout(id, layout) {
 }
 
 function render(id, traces, layout) {
-  const frame = document.querySelector(`#${id}`).closest(".plot-frame");
-  return Plotly.newPlot(id, traces, mergeLayout(responsiveLayout(id, layout)), viewportConfig()).then(() => {
-    frame.classList.add("ready");
+  const target = document.getElementById(id);
+  target.hidden = false;
+  return Plotly.newPlot(target, traces, mergeLayout(responsiveLayout(id, layout)), viewportConfig()).then(() => {
+    target.previousElementSibling.hidden = true;
   });
 }
 
@@ -666,61 +667,147 @@ async function chartMorbida() {
   });
 }
 
-function init() {
-  Promise.all([
-    chartLinee(),
-    chartDelta(),
-    chartTop20(),
-    chartMetro(),
-    chartStazioni(),
-    chartScatter(),
-    chartPunta(),
-    chartMorbida()
-  ]).catch((error) => {
-    console.error(error);
-    document.querySelectorAll(".plot-status").forEach((el) => {
-      el.textContent = "Errore nel caricamento del grafico. Controllare i file CSV.";
+const plotUnavailable = {
+  it: "Grafico interattivo non disponibile. Qui puoi consultare l’immagine e scaricare i dati.",
+  en: "The interactive chart is unavailable. You can view the image and download the data."
+};
+
+function loadPlotly() {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://cdn.plot.ly/plotly-2.35.2.min.js";
+    script.addEventListener("load", () => {
+      if (window.Plotly) resolve();
+      else reject(new Error("Plotly unavailable"));
     });
+    script.addEventListener("error", () => reject(new Error("Plotly failed to load")));
+    document.head.append(script);
+  });
+}
+
+function initCharts() {
+  const plotly = loadPlotly();
+  const charts = {
+    "plot-linee": chartLinee,
+    "plot-delta": chartDelta,
+    "plot-top20": chartTop20,
+    "plot-metro": chartMetro,
+    "plot-stazioni": chartStazioni,
+    "plot-scatter": chartScatter,
+    "plot-punta": chartPunta,
+    "plot-morbida": chartMorbida
+  };
+  Object.entries(charts).forEach(async ([id, draw]) => {
+    const target = document.getElementById(id);
+    const status = target.closest("figure").querySelector(".plot-status");
+    status.hidden = false;
+    try {
+      await plotly;
+      await draw();
+      status.hidden = true;
+    } catch (error) {
+      console.warn(id, error);
+      target.hidden = true;
+      target.closest(".plot-frame").classList.add("is-unavailable");
+      status.classList.add("is-unavailable");
+      status.textContent = plotUnavailable[document.documentElement.lang] || plotUnavailable.it;
+    }
+  });
+}
+
+function syncPageLinks() {
+  const hash = location.hash;
+  document.querySelectorAll(".report-index a, .figure-index a").forEach((link) => {
+    if (link.hash === hash) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+  document.querySelectorAll("[data-lang-toggle]").forEach((link) => {
+    const path = link.dataset.langToggle === "en" ? "index-en.html" : "./";
+    link.setAttribute("href", path + hash);
   });
 }
 
 function initMapFrameResize() {
-  const iframes = Array.from(document.querySelectorAll(".map-frame iframe, .isochrone-static-frame iframe"));
-  if (!iframes.length) return;
-  const resize = () => {
-    iframes.forEach((iframe) => {
-      try {
-        const doc = iframe.contentDocument || iframe.contentWindow?.document;
-        if (!doc) return;
-        const height = Math.max(
-          doc.body?.scrollHeight || 0,
-          doc.documentElement?.scrollHeight || 0
-        );
+  document.querySelectorAll(".map-frame iframe, .isochrone-static-frame iframe").forEach((iframe) => {
+    let observer;
+    const observeContent = () => {
+      observer?.disconnect();
+      const doc = iframe.contentDocument;
+      const target = doc?.querySelector(".static-view #staticOnly") || doc?.getElementById("app");
+      if (!target) return;
+
+      observer = new ResizeObserver(([entry]) => {
+        const height = Math.ceil(entry.target.getBoundingClientRect().height);
         if (height > 0) {
-          iframe.style.height = `${height}px`;
-          iframe.style.minHeight = `${height}px`;
+          iframe.style.height = height + "px";
+          iframe.style.minHeight = "0";
         }
-      } catch (error) {
-        console.warn("Impossibile ridimensionare la mappa incorporata.", error);
-      }
-    });
-  };
-  iframes.forEach((iframe) => iframe.addEventListener("load", () => {
-    resize();
-    window.setTimeout(resize, 800);
-    window.setTimeout(resize, 1800);
-  }));
-  window.addEventListener("resize", resize);
-  resize();
+      });
+      observer.observe(target);
+    };
+    iframe.addEventListener("load", observeContent);
+    observeContent();
+  });
 }
 
 window.addEventListener("DOMContentLoaded", () => {
-  init();
-  initMapFrameResize();
   initLanguageToggle();
+  syncPageLinks();
+  window.addEventListener("hashchange", syncPageLinks);
+  initCharts();
+  initMapFrameResize();
 });
 
 const S8_TRANSLATIONS = [
+  ["Linee suburbane Trenord, indice 2019=100", "Trenord suburban lines, index with 2019 as baseline"],
+  ["Variazione assoluta linee suburbane 2025-2024", "Absolute change in suburban rail ridership from 2024 to 2025"],
+  ["Top 20 linee ferroviarie locali in Italia", "Top 20 local railway lines in Italy"],
+  ["Confronto S8 e metropolitane italiane", "S8 and Italian metro systems"],
+  ["Passeggeri nelle stazioni S8 dal 2015 al 2025", "Passengers at S8 stations from 2015 to 2025"],
+  ["Scatter stazioni lombarde crescita passeggeri e carico per corsa", "Passenger growth and passengers per train at Lombardy stations"],
+  ["Peso della punta nelle stazioni S8", "Morning peak share at S8 stations"],
+  ["Crescita meratese tra punta e morbida", "Meratese ridership growth by peak and off-peak period"],
+  ["Vai all’analisi", "Skip to the analysis"],
+  ["Indice", "Contents"],
+  ["Altri numeri chiave", "Other key numbers"],
+  ["Lingua", "Language"],
+  ["Rapporto sulla domanda ferroviaria", "Rail ridership report"],
+  ["Indice dei grafici", "Chart index"],
+  ["Caricamento del grafico interattivo…", "Loading interactive chart…"],
+  [plotUnavailable.it, plotUnavailable.en],
+  ["Linee", "Rail lines"],
+  ["Evoluzione delle linee", "Ridership over time"],
+  ["Variazione 2024–2025", "2024–2025 change"],
+  ["Passeggeri annui", "Annual passengers"],
+  ["Confronto con le metro", "Metro comparison"],
+  ["Stazioni", "Stations"],
+  ["Stazioni S8", "S8 stations"],
+  ["Stazioni lombarde", "Lombardy stations"],
+  ["Fasce orarie", "Time bands"],
+  ["Punta mattutina", "Morning peak"],
+  ["Crescita fuori punta", "Off-peak growth"],
+  ["+57,7%", "+57.7%"],
+  ["14,8 mln", "14.8m"],
+  ["+94,4%", "+94.4%"],
+  ["87,6%", "87.6%"],
+  ["Mappa interattiva dei bacini potenziali S8 Arcore-Lecco", "Interactive map of S8 station catchment areas from Arcore to Lecco"],
+  ["Confronto 5 10 15 minuti dei bacini potenziali S8", "5-, 10- and 15-minute catchment area comparison"],
+  ["fonti e ipotesi linea per linea", "Sources and assumptions by line"],
+  ["Dettaglio campagne", "Count details"],
+  ["Regione Lombardia linee SFR", "Regione Lombardia rail line counts"],
+  ["campagne confrontate", "Comparable counts"],
+  ["fonti riga per riga", "Sources by line"],
+  ["fonti top20", "Top 20 sources"],
+  ["calcolo Lombardia/S8", "Lombardy/S8 calculations"],
+  ["log stime", "Estimates log"],
+  ["CSV con fonti", "CSV with sources"],
+  ["fonte della stima S8", "Source for the S8 estimate"],
+  ["Flussi stazioni", "Station flows"],
+  ["Frequentazione stazioni", "Station ridership"],
+  ["script serie", "Series script"],
+  ["script riepilogo", "Summary script"],
+  ["Serie CSV", "CSV series"],
+  ["Riepilogo 2019-2025", "2019–2025 summary"],
   ["Ricerca citata negli atti del Consiglio regionale","Research cited in Lombardy Regional Council documents"],
   ["7 maggio 2026","7 May 2026"],
   ["Merate → Consiglio regionale","Merate → Regional Council"],
@@ -856,11 +943,15 @@ function initLanguageToggle() {
       const value = node.nodeValue;
       const trimmed = value.trim();
       const replacement = map.get(trimmed);
-      if (replacement) node.nodeValue = value.replace(trimmed, replacement);
+      if (!replacement) return;
+      const joinsInlineText = node.nextSibling instanceof HTMLElement
+        && (trimmed.endsWith("'") || replacement.endsWith("'"));
+      const updated = value.replace(trimmed, replacement);
+      node.nodeValue = joinsInlineText ? updated.trimEnd() + (lang === "en" ? " " : "") : updated;
     });
 
-    document.querySelectorAll("[aria-label], [title], [content]").forEach((element) => {
-      ["aria-label", "title", "content"].forEach((attr) => {
+    document.querySelectorAll("[aria-label], [alt], [title], [content]").forEach((element) => {
+      ["aria-label", "alt", "title", "content"].forEach((attr) => {
         const value = element.getAttribute(attr);
         if (value && map.has(value)) element.setAttribute(attr, map.get(value));
       });
@@ -892,10 +983,15 @@ function initLanguageToggle() {
     button.addEventListener("click", (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      history.pushState(null, "", new URL(button.getAttribute("href"), location.href).pathname + location.hash);
+      const destination = new URL(button.getAttribute("href"), location.href);
+      if (destination.href !== location.href) history.pushState(null, "", destination);
       translate(button.dataset.langToggle);
+      syncPageLinks();
     });
   });
-  window.addEventListener("popstate", () => translate(location.pathname.endsWith("/index-en.html") ? "en" : "it"));
+  window.addEventListener("popstate", () => {
+    translate(location.pathname.endsWith("/index-en.html") ? "en" : "it");
+    syncPageLinks();
+  });
   translate(location.pathname.endsWith("/index-en.html") ? "en" : "it");
 }

@@ -5,10 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>S8 Milano-Lecco: passeggeri e stazioni del Meratese, 2015-2025</title>
   <meta name="description" content="Dati e grafici sulla S8 Milano-Lecco: crescita dei passeggeri, stazioni del Meratese, punta e resto della giornata. CSV, fonti e metodologia riproducibile.">
-  <meta name="theme-color" content="#177a74">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/favicon-s8.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
-  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <noscript>
+    <style>
+      .plot-frame { min-height: 0; }
+      .map-frame iframe, .isochrone-static-frame iframe { height: 180px; min-height: 0; }
+    </style>
+  </noscript>
   <script src="assets/app.js" defer></script>
 
 
@@ -40,112 +45,98 @@
 <!-- search-discovery:end -->
 </head>
 <body>
+  <a class="skip-link" href="#top">Vai all’analisi</a>
   <header class="topbar">
-    <div class="shell nav">
-      <a class="brand" href="#top">S8 Milano-Lecco</a>
-      <nav class="navlinks" aria-label="Navigazione principale">
-        <a href="#risultati">Risultati</a>
-        <a href="#grafici">Grafici</a>
-        <a href="#policy">Policy</a>
-        <a href="#mappa">Mappa</a>
-        <a href="#metodo">Metodo</a>
-        <a href="#dataset">Dataset</a>
-        <a href="https://github.com/simoneghezzicolombo/s8-analisi" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://simoneghezzicolombo.github.io/#projects">Portfolio</a>
-      </nav>
-      <div class="language-toggle" aria-label="Language">
-        <a href="./" data-lang-toggle="it" lang="it" aria-current="page">IT</a>
-        <a href="index-en.html" data-lang-toggle="en" lang="en">EN</a>
+    <div class="shell masthead">
+      <a class="brand" href="#top"><span class="route-code">S8</span> <span>Milano–Lecco</span></a>
+      <div class="masthead-nav">
+        <a href="#indice">Indice</a>
+        <nav class="language-toggle" aria-label="Lingua">
+          <a href="./" data-lang-toggle="it" lang="it" aria-current="page">IT</a>
+          <a href="index-en.html" data-lang-toggle="en" lang="en">EN</a>
+        </nav>
       </div>
     </div>
   </header>
 
-  <main class="shell" id="top">
-  <div class="institutional-highlight" role="note" aria-label="Ricerca citata negli atti del Consiglio regionale">
-    <div class="institutional-highlight-meta">7 maggio 2026<br>Merate → Consiglio regionale</div>
-    <div class="institutional-highlight-content">
-      <p class="institutional-highlight-title">La mia ricerca S8 citata in Consiglio regionale</p>
-      <p>Presentata a Merate il 7 maggio 2026, la mia analisi sui flussi della S8 nel periodo 2019–2025 è richiamata nell'<strong>ODG 3184 del 12 ottobre 2026</strong>, che cita espressamente lo studio pubblicato quel giorno. Già l'<strong>ODG 2329 del 16 luglio 2026</strong> riportava i dati sui 51.000 viaggiatori feriali e sul posizionamento della linea nel confronto nazionale.</p>
-      <div class="institutional-highlight-links">
-        <a href="https://gedasi.consiglio.regione.lombardia.it/dasi/public/fe88d07b-5f83-4546-8a51-6b37fbdd4334/pdf" target="_blank" rel="noopener noreferrer">ODG 3184 · ottobre 2026 ↗</a>
-        <a href="https://gedasi.consiglio.regione.lombardia.it/dasi/public/0fca6f01-4c2d-4ae8-958d-eafe6992efc8" target="_blank" rel="noopener noreferrer">ODG 2329 · luglio 2026 ↗</a>
-        <a href="https://www.merateonline.it/notizie/156214/trasporto-pubblico-locale-tra-il-passato-e-un-futuro-senza-quot-regia-quot" target="_blank" rel="noopener noreferrer">Presentazione del 7 maggio ↗</a>
+  <main class="shell" id="top" tabindex="-1">
+    <section class="report-opening" aria-labelledby="report-title">
+      <div class="opening-layout">
+        <div class="opening-intro">
+          <p class="report-period">Rapporto sulla domanda ferroviaria <span>2015–2025</span></p>
+          <h1 id="report-title">S8 <span>Milano–Lecco</span></h1>
+          <p class="subtitle">Dati e grafici interattivi sulla linea S8 Lecco-Carnate-Milano e sulle stazioni del Meratese.</p>
+          <div class="lead-metric" id="risultati">
+            <div class="takeaway"><strong>+57,7%</strong><span>S8 nel 2025 rispetto al 2019, indice sugli utenti/giorno feriale.</span></div>
+          </div>
+        </div>
+        <figure id="confronto-linee" class="figure-card opening-figure" aria-labelledby="confronto-linee-title">
+          <h2 id="confronto-linee-title">1. Evoluzione delle linee suburbane Trenord</h2>
+          <div class="plot-frame">
+            <div class="plot-fallback">
+              <picture>
+                <source type="image/webp" srcset="assets/s8-comparison-800.webp 800w, assets/s8-comparison-1520.webp 1520w" sizes="(min-width: 891px) 57vw, 92vw">
+                <img src="figures/01_linee_suburbane_indice_2019_100.png" alt="Linee suburbane Trenord, indice 2019=100" width="3520" height="1980" fetchpriority="high">
+              </picture>
+            </div>
+            <div id="plot-linee" class="plot-target" role="img" aria-label="Linee suburbane Trenord, indice 2019=100" hidden></div>
+          </div>
+          <p class="plot-status" role="status" hidden>Caricamento del grafico interattivo…</p>
+          <figcaption>
+            <p class="chart-lede"><strong>Cosa mostra.</strong> La S8 è confrontata con le altre grandi linee suburbane Trenord: S1/S12, S5, S6 e totale Trenord. Nel 2025 arriva a indice 157,7: non è solo recupero post-Covid, ma un cambio di scala per la Lecco-Milano e per il Meratese, dove la crescita delle stazioni è molto più intensa della media.</p>
+            <div class="links"><a href="data/processed/linee_s_indice_2019_2025.csv">Dataset CSV</a><a href="figures/01_linee_suburbane_indice_2019_100.png">PNG statico</a></div>
+            <p class="source-links">Fonti del grafico: <a href="https://www.trenord.it/news/trenord-informa/comunicati-stampa/dati-2025-trenord/" target="_blank" rel="noreferrer">Trenord 2025</a><a href="https://www.trenord.it/news/trenord-informa/comunicati-stampa/dati-mobilita-2024/" target="_blank" rel="noreferrer">Trenord 2024</a><a href="data/reproducibility/linee_suburbane/linee_suburbane_press_sources.csv">fonti e ipotesi linea per linea</a><a href="#dataset">tutte le fonti</a></p>
+          </figcaption>
+        </figure>
       </div>
-    </div>
-  </div>
+    </section>
 
-    <section class="hero">
-      <div>
-        <div class="eyebrow">Trasporto pubblico · Open data · Analisi territoriale</div>
-        <h1>S8 Milano-Lecco</h1>
-        <p class="subtitle">
-          Dati e grafici interattivi sulla linea S8 Lecco-Carnate-Milano e sulle stazioni del Meratese.
-        </p>
-        <p class="hero-copy">
-          Questa pagina raccoglie la versione esplorabile dei grafici della presentazione, con dataset, fonti e script collegati per rendere verificabili i numeri discussi nelle presentazioni pubbliche e nelle interlocuzioni locali.
-        </p>
-        <div class="actions">
-          <a class="btn primary" href="#grafici">Esplora i grafici</a>
-          <a class="btn" href="data/manifest.csv">Scarica manifest CSV</a>
-          <a class="btn" href="presentation/s8_milano_lecco_linea_che_traina_trenord.pdf">Presentazione PDF</a>
-          <a class="btn" href="docs/metodologia.md">Metodologia completa</a>
+    <section class="institutional-highlight" aria-labelledby="institutional-title">
+      <p class="institutional-highlight-meta">7 maggio 2026<br>Merate → Consiglio regionale</p>
+      <div class="institutional-highlight-content">
+        <h2 id="institutional-title" class="institutional-highlight-title">La mia ricerca S8 citata in Consiglio regionale</h2>
+        <p>Presentata a Merate il 7 maggio 2026, la mia analisi sui flussi della S8 nel periodo 2019–2025 è richiamata nell'<strong>ODG 3184 del 12 ottobre 2026</strong>, che cita espressamente lo studio pubblicato quel giorno. Già l'<strong>ODG 2329 del 16 luglio 2026</strong> riportava i dati sui 51.000 viaggiatori feriali e sul posizionamento della linea nel confronto nazionale.</p>
+        <div class="institutional-highlight-links">
+          <a href="https://gedasi.consiglio.regione.lombardia.it/dasi/public/fe88d07b-5f83-4546-8a51-6b37fbdd4334/pdf" target="_blank" rel="noopener noreferrer">ODG 3184 · ottobre 2026 ↗</a>
+          <a href="https://gedasi.consiglio.regione.lombardia.it/dasi/public/0fca6f01-4c2d-4ae8-958d-eafe6992efc8" target="_blank" rel="noopener noreferrer">ODG 2329 · luglio 2026 ↗</a>
+          <a href="https://www.merateonline.it/notizie/156214/trasporto-pubblico-locale-tra-il-passato-e-un-futuro-senza-quot-regia-quot" target="_blank" rel="noopener noreferrer">Presentazione del 7 maggio ↗</a>
         </div>
       </div>
+    </section>
 
-      <aside class="card">
-        <div class="eyebrow">Lettura sintetica</div>
+    <nav id="indice" class="report-index" tabindex="-1" aria-label="Navigazione principale">
+      <h2>Indice</h2>
+      <ul>
+        <li><a href="#risultati">Risultati</a></li>
+        <li><a href="#grafici">Grafici</a></li>
+        <li><a href="#mappa">Mappa</a></li>
+        <li><a href="#metodo">Metodo</a></li>
+        <li><a href="#policy">Policy</a></li>
+        <li><a href="#dataset">Dataset</a></li>
+      </ul>
+    </nav>
+
+    <section class="report-summary" aria-labelledby="summary-title">
+      <div>
+        <h2 id="summary-title">Lettura sintetica</h2>
         <p>
           La S8 non appare come una linea locale marginale: cresce più delle altre linee suburbane considerate, ha volumi annui comparabili ad alcune metropolitane italiane e mostra una crescita molto marcata nelle stazioni del Meratese.
         </p>
         <p>
           Il punto più interessante è che la crescita non è concentrata solo nella punta 7-9: una quota molto ampia avviene nel resto della giornata, suggerendo un uso più ordinario e distribuito del treno.
         </p>
-      </aside>
-    </section>
-
-    <section id="risultati">
-      <div class="section-head">
-        <h2>Quattro numeri chiave</h2>
-        <p>Una lettura rapida prima di entrare nei grafici interattivi.</p>
+        <p>Questa pagina raccoglie la versione esplorabile dei grafici della presentazione, con dataset, fonti e script collegati per rendere verificabili i numeri discussi nelle presentazioni pubbliche e nelle interlocuzioni locali.</p>
+        <div class="resource-links">
+          <a href="#grafici">Esplora i grafici</a>
+          <a href="data/manifest.csv">Scarica manifest CSV</a>
+          <a href="presentation/s8_milano_lecco_linea_che_traina_trenord.pdf">Presentazione PDF</a>
+          <a href="docs/metodologia.md">Metodologia completa</a>
+        </div>
       </div>
-      <div class="takeaways">
-        <div class="takeaway"><strong>+57,7%</strong><span>S8 nel 2025 rispetto al 2019, indice sugli utenti/giorno feriale.</span></div>
+      <div class="takeaways" aria-label="Altri numeri chiave">
         <div class="takeaway"><strong>14,8 mln</strong><span>Stima dei passeggeri annui della S8 Lecco-Carnate-Milano.</span></div>
         <div class="takeaway"><strong>+94,4%</strong><span>Crescita 2019-2025 delle quattro stazioni meratesi considerate.</span></div>
         <div class="takeaway"><strong>87,6%</strong><span>Quota della crescita meratese fuori dalla fascia 7-9.</span></div>
-      </div>
-    </section>
-
-    <section id="policy">
-      <div class="section-head">
-        <h2>Rilevanza istituzionale e di policy</h2>
-        <p>La lettura politica resta separata dall'analisi: qui sono esplicitate le domande che i dati aiutano a porre.</p>
-      </div>
-      <div class="policy-grid">
-        <article class="dataset-card policy-card policy-card--institutions">
-          <h3>La ricerca negli atti del Consiglio regionale</h3>
-          <p>Il 7 maggio 2026 ho presentato a Merate l'analisi dei flussi S8, durante un incontro pubblico al quale partecipava anche il consigliere regionale Gian Mario Fragomeli. Il 9 maggio <a href="https://www.merateonline.it/notizie/156214/trasporto-pubblico-locale-tra-il-passato-e-un-futuro-senza-quot-regia-quot" target="_blank" rel="noopener noreferrer">MerateOnline ha documentato l'incontro</a> e i risultati.</p>
-          <p>Il 16 luglio è stato depositato l'<a href="https://gedasi.consiglio.regione.lombardia.it/dasi/public/0fca6f01-4c2d-4ae8-958d-eafe6992efc8" target="_blank" rel="noopener noreferrer">ODG 2329</a>, sul posto di comunicazione ferroviario a Olgiate Molgora, che riprende i dati sui viaggiatori feriali e sul rilievo della S8 nel confronto nazionale. Il 12 ottobre l'<a href="https://gedasi.consiglio.regione.lombardia.it/dasi/public/fe88d07b-5f83-4546-8a51-6b37fbdd4334/pdf" target="_blank" rel="noopener noreferrer">ODG 3184</a>, dedicato al potenziamento della linea, cita espressamente un'analisi degli open data regionali pubblicata il 7 maggio 2026, relativa ai flussi del 2019–2025, alle stazioni S8 e alla crescita della domanda fuori punta.</p>
-          <p>Gli atti non indicano nominalmente l'autore dell'analisi, ma il riferimento del 12 ottobre coincide per data, periodo e contenuti con la ricerca presentata a Merate. Entrambi gli ordini del giorno sono stati respinti, rispettivamente il 23 luglio e il 21 ottobre 2026. Sullo scambio di Olgiate è stato presentato anche l'<a href="https://gedasi.consiglio.regione.lombardia.it/dasi/public/affe91e2-62c5-4ad3-a160-c4dfb44057c6/pdf" target="_blank" rel="noopener noreferrer">ODG 3190</a> di ottobre, anch'esso respinto. La richiesta infrastrutturale precede questa analisi e non ne viene rivendicata la paternità.</p>
-        </article>
-        <article class="dataset-card policy-card">
-          <h3>Rilevanza per le politiche pubbliche</h3>
-          <p>Questa analisi offre una base empirica trasparente per il dibattito pubblico sulla linea S8 Milano-Lecco. I dati suggeriscono una crescita rilevante della domanda rispetto al 2019, non limitata alla fascia tradizionale 7-9, e indicano che la linea funziona sempre più come infrastruttura ordinaria del territorio meratese.</p>
-          <p>Queste evidenze aprono domande di programmazione su frequenza, affidabilità, capacità, accessibilità alle stazioni e integrazione con autobus, bici e parcheggi.</p>
-        </article>
-        <article class="dataset-card policy-card">
-          <h3>Priorità basate sui dati</h3>
-          <p>I dati indicano che la S8 non dovrebbe essere letta solo come corridoio pendolare del mattino. La crescita distribuita nella giornata rende rilevanti anche servizio fuori punta, connessioni locali, qualità delle stazioni e accessibilità reale per chi vive nel bacino della linea.</p>
-        </article>
-        <article class="dataset-card policy-card">
-          <h3>Interlocuzione istituzionale</h3>
-          <p>L'analisi è entrata nel dibattito pubblico locale e ha supportato discussioni evidence-based su domanda ferroviaria, accessibilità territoriale e programmazione del servizio. In alcuni casi sono stati preparati approfondimenti specifici a livello di stazione per rispondere a domande emerse nelle interlocuzioni locali.</p>
-          <p>Il mio contributo resta tecnico e analitico: dati, metodo, visualizzazioni e interpretazione. Le proposte politiche sono tenute distinte dalla base empirica.</p>
-        </article>
-        <article class="dataset-card policy-card">
-          <h3>Limiti dell'analisi</h3>
-          <p>Questa analisi non misura direttamente sovraffollamento, domanda repressa, qualità operativa o effetto causale di specifiche modifiche d'orario. Serve a informare la discussione pubblica e le domande istituzionali, non a sostituire la programmazione operativa o i dati interni di gestori e autorità regionali.</p>
-        </article>
       </div>
     </section>
 
@@ -155,95 +146,180 @@
         <p>Ogni grafico è collegato al proprio CSV, alle fonti dei dati e agli script utili per ricostruire l'analisi.</p>
       </div>
 
+      <nav class="figure-index" aria-label="Indice dei grafici">
+        <dl>
+          <div>
+            <dt>Linee</dt>
+            <dd><ul>
+              <li><a href="#confronto-linee">Evoluzione delle linee</a></li>
+              <li><a href="#variazione-annuale">Variazione 2024–2025</a></li>
+              <li><a href="#passeggeri-annui">Passeggeri annui</a></li>
+              <li><a href="#confronto-metro">Confronto con le metro</a></li>
+            </ul></dd>
+          </div>
+          <div>
+            <dt>Stazioni</dt>
+            <dd><ul>
+              <li><a href="#stazioni">Stazioni S8</a></li>
+              <li><a href="#stazioni-lombarde">Stazioni lombarde</a></li>
+            </ul></dd>
+          </div>
+          <div>
+            <dt>Fasce orarie</dt>
+            <dd><ul>
+              <li><a href="#punta-mattutina">Punta mattutina</a></li>
+              <li><a href="#fuori-punta">Crescita fuori punta</a></li>
+            </ul></dd>
+          </div>
+        </dl>
+      </nav>
       <div class="chart-stack">
-        <figure class="figure-card">
-          <h3>1. Evoluzione delle linee suburbane Trenord</h3>
+        <figure id="variazione-annuale" class="figure-card" aria-labelledby="variazione-annuale-title">
+          <h3 id="variazione-annuale-title">2. Variazione assoluta 2025-2024</h3>
           <div class="plot-frame">
-            <div id="plot-linee" class="plot-target" role="img" aria-label="Linee suburbane Trenord, indice 2019=100"></div>
-            <div class="plot-status">Preparazione grafico interattivo...</div>
+            <div class="plot-fallback">
+              <img src="figures/02_variazione_assoluta_linee_suburbane.png" alt="Variazione assoluta linee suburbane 2025-2024" width="3520" height="1980" loading="lazy" decoding="async">
+            </div>
+            <div id="plot-delta" class="plot-target" role="img" aria-label="Variazione assoluta linee suburbane 2025-2024" hidden></div>
           </div>
-          <p class="chart-lede"><strong>Cosa mostra.</strong> La S8 è confrontata con le altre grandi linee suburbane Trenord: S1/S12, S5, S6 e totale Trenord. Nel 2025 arriva a indice 157,7: non è solo recupero post-Covid, ma un cambio di scala per la Lecco-Milano e per il Meratese, dove la crescita delle stazioni è molto più intensa della media.</p>
-          <div class="links"><a href="data/processed/linee_s_indice_2019_2025.csv">Dataset CSV</a><a href="figures/01_linee_suburbane_indice_2019_100.png">PNG statico</a></div>
-          <p class="source-links">Fonti del grafico: <a href="https://www.trenord.it/news/trenord-informa/comunicati-stampa/dati-2025-trenord/" target="_blank" rel="noreferrer">Trenord 2025</a><a href="https://www.trenord.it/news/trenord-informa/comunicati-stampa/dati-mobilita-2024/" target="_blank" rel="noreferrer">Trenord 2024</a><a href="data/reproducibility/linee_suburbane/linee_suburbane_press_sources.csv">fonti e ipotesi linea per linea</a><a href="#dataset">tutte le fonti</a></p>
+          <p class="plot-status" hidden>Caricamento del grafico interattivo…</p>
+          <figcaption>
+            <p class="chart-lede"><strong>Cosa mostra.</strong> Nel confronto 2025-2024 la S8 è la linea con la crescita assoluta maggiore: +22.800 passeggeri/giorno feriale nelle campagne comparabili. Il caso S1/S12 va letto insieme all'offerta: il servizio passa circa da 70 a 130 corse al giorno grazie alla S12, quindi l'aumento è legato anche a un forte incremento di frequenza.</p>
+            <div class="links"><a href="data/processed/variazione_linee_suburbane_2024_2025.csv">Dataset CSV</a><a href="data/processed/variazione_linee_suburbane_2024_2025_dettaglio.csv">Dettaglio campagne</a><a href="figures/02_variazione_assoluta_linee_suburbane.png">PNG statico</a></div>
+            <p class="source-links">Fonti del grafico: <a href="https://hub.dati.lombardia.it/Mobilit-e-trasporti/Dati-di-frequentazione-delle-linee-del-servizio-fe/dpns-ehdj" target="_blank" rel="noreferrer">Regione Lombardia linee SFR</a><a href="data/processed/disponibilita_campagne_linee_suburbane_2024_2025.csv">campagne confrontate</a><a href="#dataset">tutte le fonti</a></p>
+          </figcaption>
         </figure>
 
-        <figure class="figure-card">
-          <h3>2. Variazione assoluta 2025-2024</h3>
+        <figure id="passeggeri-annui" class="figure-card" aria-labelledby="passeggeri-annui-title">
+          <h3 id="passeggeri-annui-title">3. Passeggeri annui per linea</h3>
           <div class="plot-frame">
-            <div id="plot-delta" class="plot-target" role="img" aria-label="Variazione assoluta linee suburbane 2025-2024"></div>
-            <div class="plot-status">Preparazione grafico interattivo...</div>
+            <div class="plot-fallback">
+              <img src="figures/04_top20_linee_locali_italia.png" alt="Top 20 linee ferroviarie locali in Italia" width="3520" height="1980" loading="lazy" decoding="async">
+            </div>
+            <div id="plot-top20" class="plot-target" role="img" aria-label="Top 20 linee ferroviarie locali in Italia" hidden></div>
           </div>
-          <p class="chart-lede"><strong>Cosa mostra.</strong> Nel confronto 2025-2024 la S8 è la linea con la crescita assoluta maggiore: +22.800 passeggeri/giorno feriale nelle campagne comparabili. Il caso S1/S12 va letto insieme all'offerta: il servizio passa circa da 70 a 130 corse al giorno grazie alla S12, quindi l'aumento è legato anche a un forte incremento di frequenza.</p>
-          <div class="links"><a href="data/processed/variazione_linee_suburbane_2024_2025.csv">Dataset CSV</a><a href="data/processed/variazione_linee_suburbane_2024_2025_dettaglio.csv">Dettaglio campagne</a><a href="figures/02_variazione_assoluta_linee_suburbane.png">PNG statico</a></div>
-          <p class="source-links">Fonti del grafico: <a href="https://hub.dati.lombardia.it/Mobilit-e-trasporti/Dati-di-frequentazione-delle-linee-del-servizio-fe/dpns-ehdj" target="_blank" rel="noreferrer">Regione Lombardia linee SFR</a><a href="data/processed/disponibilita_campagne_linee_suburbane_2024_2025.csv">campagne confrontate</a><a href="#dataset">tutte le fonti</a></p>
+          <p class="plot-status" hidden>Caricamento del grafico interattivo…</p>
+          <figcaption>
+            <p class="chart-lede"><strong>Cosa mostra.</strong> La S8 è stimata al quarto posto tra le linee locali non AV considerate, con circa 14,8 milioni di passeggeri annui. Prima del Covid non compariva in questa classifica: oggi entra nel gruppo delle linee locali più usate d'Italia, sopra molte relazioni storicamente più riconosciute.</p>
+            <div class="links"><a href="data/processed/top20_linee_locali_italia.csv">Dataset CSV</a><a href="data/reproducibility/top20/sources_by_line.csv">Fonti riga per riga</a><a href="figures/04_top20_linee_locali_italia.png">PNG statico</a></div>
+            <p class="source-links">Fonti del grafico: <a href="data/reproducibility/top20/sources_by_line.csv">fonti riga per riga</a><a href="data/reproducibility/top20/DATA_SOURCES.md">fonti top20</a><a href="data/reproducibility/top20/TRENORD_L25_CALCULATION.md">calcolo Lombardia/S8</a><a href="data/reproducibility/top20/estimation_log.csv">log stime</a><a href="#dataset">tutte le fonti</a></p>
+          </figcaption>
         </figure>
 
-        <figure class="figure-card">
-          <h3>3. Passeggeri annui per linea</h3>
+        <figure id="confronto-metro" class="figure-card" aria-labelledby="confronto-metro-title">
+          <h3 id="confronto-metro-title">4. S8 e metropolitane italiane</h3>
           <div class="plot-frame">
-            <div id="plot-top20" class="plot-target" role="img" aria-label="Top 20 linee ferroviarie locali in Italia"></div>
-            <div class="plot-status">Preparazione grafico interattivo...</div>
+            <div class="plot-fallback">
+              <img src="figures/03_comparazione_metro_s8.png" alt="Confronto S8 e metropolitane italiane" width="3520" height="1980" loading="lazy" decoding="async">
+            </div>
+            <div id="plot-metro" class="plot-target" role="img" aria-label="Confronto S8 e metropolitane italiane" hidden></div>
           </div>
-          <p class="chart-lede"><strong>Cosa mostra.</strong> La S8 è stimata al quarto posto tra le linee locali non AV considerate, con circa 14,8 milioni di passeggeri annui. Prima del Covid non compariva in questa classifica: oggi entra nel gruppo delle linee locali più usate d'Italia, sopra molte relazioni storicamente più riconosciute.</p>
-          <div class="links"><a href="data/processed/top20_linee_locali_italia.csv">Dataset CSV</a><a href="data/reproducibility/top20/sources_by_line.csv">Fonti riga per riga</a><a href="figures/04_top20_linee_locali_italia.png">PNG statico</a></div>
-          <p class="source-links">Fonti del grafico: <a href="data/reproducibility/top20/sources_by_line.csv">fonti riga per riga</a><a href="data/reproducibility/top20/DATA_SOURCES.md">fonti top20</a><a href="data/reproducibility/top20/TRENORD_L25_CALCULATION.md">calcolo Lombardia/S8</a><a href="data/reproducibility/top20/estimation_log.csv">log stime</a><a href="#dataset">tutte le fonti</a></p>
+          <p class="plot-status" hidden>Caricamento del grafico interattivo…</p>
+          <figcaption>
+            <p class="chart-lede"><strong>Cosa mostra.</strong> Con circa 14,8 milioni di passeggeri annui, la S8 è vicina alla metropolitana di Genova e poco sotto Roma C e Brescia. La differenza decisiva è l'offerta: la S8 viaggia con frequenza indicativa di 30 minuti, mentre molte metropolitane hanno passaggi ogni pochi minuti.</p>
+            <div class="links"><a href="data/processed/benchmark_metropolitane_s8.csv">Dataset CSV con fonti</a><a href="figures/03_comparazione_metro_s8.png">PNG statico</a></div>
+            <p class="source-links">Fonti del grafico: <a href="data/processed/benchmark_metropolitane_s8.csv">CSV con fonti per ogni riga</a><a href="https://www.trenord.it/news/trenord-informa/comunicati-stampa/dati-2025-trenord/" target="_blank" rel="noreferrer">S8/Trenord</a><a href="https://www.amt.genova.it/amt/la-tua-metropolitana-pronto-al-via-il-progetto-di-comune-di-genova-e-amt-per-la-valorizzazione-della-metropolitana-genovese/" target="_blank" rel="noreferrer">Genova</a><a href="https://www.comune.roma.it/web-resources/cms/documents/09_Mobilita_Annuario2025_finale.pdf" target="_blank" rel="noreferrer">Roma C</a><a href="https://bsnews.it/2024/03/02/metro-brescia-compie-11-anni-ha-gia-trasportato-165-milioni-di-passeggeri/" target="_blank" rel="noreferrer">Brescia</a><a href="#dataset">tutte le fonti</a></p>
+          </figcaption>
         </figure>
 
-        <figure class="figure-card">
-          <h3>4. S8 e metropolitane italiane</h3>
+        <figure id="stazioni" class="figure-card" aria-labelledby="stazioni-title">
+          <h3 id="stazioni-title">5. Passeggeri nelle stazioni S8, 2015-2025</h3>
           <div class="plot-frame">
-            <div id="plot-metro" class="plot-target" role="img" aria-label="Confronto S8 e metropolitane italiane"></div>
-            <div class="plot-status">Preparazione grafico interattivo...</div>
+            <div class="plot-fallback">
+              <img src="figures/05_stazioni_s8_indice_2019_100.png" alt="Passeggeri nelle stazioni S8 dal 2015 al 2025" width="3520" height="1980" loading="lazy" decoding="async">
+            </div>
+            <div id="plot-stazioni" class="plot-target" role="img" aria-label="Passeggeri nelle stazioni S8 dal 2015 al 2025" hidden></div>
           </div>
-          <p class="chart-lede"><strong>Cosa mostra.</strong> Con circa 14,8 milioni di passeggeri annui, la S8 è vicina alla metropolitana di Genova e poco sotto Roma C e Brescia. La differenza decisiva è l'offerta: la S8 viaggia con frequenza indicativa di 30 minuti, mentre molte metropolitane hanno passaggi ogni pochi minuti.</p>
-          <div class="links"><a href="data/processed/benchmark_metropolitane_s8.csv">Dataset CSV con fonti</a><a href="figures/03_comparazione_metro_s8.png">PNG statico</a></div>
-          <p class="source-links">Fonti del grafico: <a href="data/processed/benchmark_metropolitane_s8.csv">CSV con fonti per ogni riga</a><a href="https://www.trenord.it/news/trenord-informa/comunicati-stampa/dati-2025-trenord/" target="_blank" rel="noreferrer">S8/Trenord</a><a href="https://www.amt.genova.it/amt/la-tua-metropolitana-pronto-al-via-il-progetto-di-comune-di-genova-e-amt-per-la-valorizzazione-della-metropolitana-genovese/" target="_blank" rel="noreferrer">Genova</a><a href="https://www.comune.roma.it/web-resources/cms/documents/09_Mobilita_Annuario2025_finale.pdf" target="_blank" rel="noreferrer">Roma C</a><a href="https://bsnews.it/2024/03/02/metro-brescia-compie-11-anni-ha-gia-trasportato-165-milioni-di-passeggeri/" target="_blank" rel="noreferrer">Brescia</a><a href="#dataset">tutte le fonti</a></p>
+          <p class="plot-status" hidden>Caricamento del grafico interattivo…</p>
+          <figcaption>
+            <p class="chart-lede"><strong>Cosa mostra.</strong> Le quattro stazioni meratesi crescono tutte in modo marcato dopo il 2022. Nel complesso passano da 4.620 a 8.980 passeggeri saliti in un giorno feriale di novembre: quasi un raddoppio rispetto al 2019, con Airuno e Osnago che superano quota 200 nell'indice.</p>
+            <div class="links"><a href="data/processed/stazioni_s8_indice_2015_2025.csv">Dataset CSV</a><a href="figures/05_stazioni_s8_indice_2019_100.png">PNG statico</a></div>
+            <p class="source-links">Fonti del grafico: <a href="https://hub.dati.lombardia.it/widgets/m2u2-frtq" target="_blank" rel="noreferrer">Flussi stazioni 2015-2023</a><a href="https://hub.dati.lombardia.it/w/ut63-s688/default" target="_blank" rel="noreferrer">Frequentazione stazioni 2024-2025</a><a href="scripts/reproducibility/core/01_s8_indice_stazioni_saliti24h.py">script</a><a href="#dataset">tutte le fonti</a></p>
+          </figcaption>
         </figure>
 
-        <figure class="figure-card">
-          <h3>5. Passeggeri nelle stazioni S8, 2015-2025</h3>
+        <figure id="stazioni-lombarde" class="figure-card" aria-labelledby="stazioni-lombarde-title">
+          <h3 id="stazioni-lombarde-title">6. Crescita passeggeri nelle stazioni lombarde</h3>
           <div class="plot-frame">
-            <div id="plot-stazioni" class="plot-target" role="img" aria-label="Passeggeri nelle stazioni S8 dal 2015 al 2025"></div>
-            <div class="plot-status">Preparazione grafico interattivo...</div>
+            <div class="plot-fallback">
+              <img src="figures/06_saliti_per_corsa_stazioni_s8.png" alt="Scatter stazioni lombarde crescita passeggeri e carico per corsa" width="3520" height="1980" loading="lazy" decoding="async">
+            </div>
+            <div id="plot-scatter" class="plot-target" role="img" aria-label="Scatter stazioni lombarde crescita passeggeri e carico per corsa" hidden></div>
           </div>
-          <p class="chart-lede"><strong>Cosa mostra.</strong> Le quattro stazioni meratesi crescono tutte in modo marcato dopo il 2022. Nel complesso passano da 4.620 a 8.980 passeggeri saliti in un giorno feriale di novembre: quasi un raddoppio rispetto al 2019, con Airuno e Osnago che superano quota 200 nell'indice.</p>
-          <div class="links"><a href="data/processed/stazioni_s8_indice_2015_2025.csv">Dataset CSV</a><a href="figures/05_stazioni_s8_indice_2019_100.png">PNG statico</a></div>
-          <p class="source-links">Fonti del grafico: <a href="https://hub.dati.lombardia.it/widgets/m2u2-frtq" target="_blank" rel="noreferrer">Flussi stazioni 2015-2023</a><a href="https://hub.dati.lombardia.it/w/ut63-s688/default" target="_blank" rel="noreferrer">Frequentazione stazioni 2024-2025</a><a href="scripts/reproducibility/core/01_s8_indice_stazioni_saliti24h.py">script</a><a href="#dataset">tutte le fonti</a></p>
+          <p class="plot-status" hidden>Caricamento del grafico interattivo…</p>
+          <figcaption>
+            <p class="chart-lede"><strong>Cosa mostra.</strong> Nel confronto con 148 stazioni lombarde comparabili, Airuno e Osnago sono prima e seconda per crescita percentuale; Cernusco-Merate e Olgiate-Calco-Brivio sono quarta e quinta. In mezzo c'è Milano S. Cristoforo, un caso particolare perché pesa l'apertura della M4 e la riorganizzazione legata alla chiusura di Porta Genova. Sono escluse le stazioni sotto 700 passeggeri/giorno nel 2019 e quelle senza confronto omogeneo 2019-2025.</p>
+            <div class="links"><a href="data/processed/scatter_stazioni_lombarde_2019_2025.csv">Dataset CSV</a><a href="scripts/reproducibility/scatter/make_scatter_intensificazione_carico.py">Script scatter</a><a href="figures/06_saliti_per_corsa_stazioni_s8.png">PNG statico</a></div>
+            <p class="source-links">Fonti del grafico: <a href="https://hub.dati.lombardia.it/widgets/m2u2-frtq" target="_blank" rel="noreferrer">Flussi stazioni</a><a href="https://hub.dati.lombardia.it/w/ut63-s688/default" target="_blank" rel="noreferrer">Frequentazione stazioni</a><a href="scripts/reproducibility/core/04_scatter_lombardia_crescita_carico.py">script</a><a href="#dataset">tutte le fonti</a></p>
+          </figcaption>
         </figure>
 
-        <figure class="figure-card">
-          <h3>6. Crescita passeggeri nelle stazioni lombarde</h3>
+        <figure id="punta-mattutina" class="figure-card" aria-labelledby="punta-mattutina-title">
+          <h3 id="punta-mattutina-title">7. Quota della punta mattutina nelle stazioni S8</h3>
           <div class="plot-frame">
-            <div id="plot-scatter" class="plot-target" role="img" aria-label="Scatter stazioni lombarde crescita passeggeri e carico per corsa"></div>
-            <div class="plot-status">Preparazione grafico interattivo...</div>
+            <div class="plot-fallback">
+              <img src="figures/07_peso_punta_stazioni_s8.png" alt="Peso della punta nelle stazioni S8" width="3520" height="1980" loading="lazy" decoding="async">
+            </div>
+            <div id="plot-punta" class="plot-target" role="img" aria-label="Peso della punta nelle stazioni S8" hidden></div>
           </div>
-          <p class="chart-lede"><strong>Cosa mostra.</strong> Nel confronto con 148 stazioni lombarde comparabili, Airuno e Osnago sono prima e seconda per crescita percentuale; Cernusco-Merate e Olgiate-Calco-Brivio sono quarta e quinta. In mezzo c'è Milano S. Cristoforo, un caso particolare perché pesa l'apertura della M4 e la riorganizzazione legata alla chiusura di Porta Genova. Sono escluse le stazioni sotto 700 passeggeri/giorno nel 2019 e quelle senza confronto omogeneo 2019-2025.</p>
-          <div class="links"><a href="data/processed/scatter_stazioni_lombarde_2019_2025.csv">Dataset CSV</a><a href="scripts/reproducibility/scatter/make_scatter_intensificazione_carico.py">Script scatter</a><a href="figures/06_saliti_per_corsa_stazioni_s8.png">PNG statico</a></div>
-          <p class="source-links">Fonti del grafico: <a href="https://hub.dati.lombardia.it/widgets/m2u2-frtq" target="_blank" rel="noreferrer">Flussi stazioni</a><a href="https://hub.dati.lombardia.it/w/ut63-s688/default" target="_blank" rel="noreferrer">Frequentazione stazioni</a><a href="scripts/reproducibility/core/04_scatter_lombardia_crescita_carico.py">script</a><a href="#dataset">tutte le fonti</a></p>
+          <p class="plot-status" hidden>Caricamento del grafico interattivo…</p>
+          <figcaption>
+            <p class="chart-lede"><strong>Cosa mostra.</strong> Nel Meratese i passeggeri crescono molto, ma non più solo nella punta pendolare classica. Le quattro stazioni passano da 4.620 a 8.980 passeggeri/giorno tra 2019 e 2025; la fascia 7-9 cresce da 1.990 a 2.530, ma la sua quota scende dal 43,1% al 28,2%. Significa abitudini più distribuite: lavoro ibrido, studio, servizi e spostamenti non concentrati solo sull'andata mattutina.</p>
+            <div class="links"><a href="data/processed/peso_punta_stazioni_s8_2015_2025.csv">Dataset CSV</a><a href="figures/07_peso_punta_stazioni_s8.png">PNG statico</a></div>
+            <p class="source-links">Fonti del grafico: <a href="https://hub.dati.lombardia.it/widgets/m2u2-frtq" target="_blank" rel="noreferrer">Flussi stazioni</a><a href="https://hub.dati.lombardia.it/w/ut63-s688/default" target="_blank" rel="noreferrer">Frequentazione stazioni</a><a href="scripts/reproducibility/core/03_s8_peso_punta_mattutina.py">script</a><a href="#dataset">tutte le fonti</a></p>
+          </figcaption>
         </figure>
 
-        <figure class="figure-card">
-          <h3>7. Quota della punta mattutina nelle stazioni S8</h3>
+        <figure id="fuori-punta" class="figure-card" aria-labelledby="fuori-punta-title">
+          <h3 id="fuori-punta-title">8. Quanto cresce in punta e quanto fuori punta?</h3>
           <div class="plot-frame">
-            <div id="plot-punta" class="plot-target" role="img" aria-label="Peso della punta nelle stazioni S8"></div>
-            <div class="plot-status">Preparazione grafico interattivo...</div>
+            <div class="plot-fallback">
+              <img src="figures/08_crescita_punta_morbida_meratese.png" alt="Crescita meratese tra punta e morbida" width="3520" height="1980" loading="lazy" decoding="async">
+            </div>
+            <div id="plot-morbida" class="plot-target" role="img" aria-label="Crescita meratese tra punta e morbida" hidden></div>
           </div>
-          <p class="chart-lede"><strong>Cosa mostra.</strong> Nel Meratese i passeggeri crescono molto, ma non più solo nella punta pendolare classica. Le quattro stazioni passano da 4.620 a 8.980 passeggeri/giorno tra 2019 e 2025; la fascia 7-9 cresce da 1.990 a 2.530, ma la sua quota scende dal 43,1% al 28,2%. Significa abitudini più distribuite: lavoro ibrido, studio, servizi e spostamenti non concentrati solo sull'andata mattutina.</p>
-          <div class="links"><a href="data/processed/peso_punta_stazioni_s8_2015_2025.csv">Dataset CSV</a><a href="figures/07_peso_punta_stazioni_s8.png">PNG statico</a></div>
-          <p class="source-links">Fonti del grafico: <a href="https://hub.dati.lombardia.it/widgets/m2u2-frtq" target="_blank" rel="noreferrer">Flussi stazioni</a><a href="https://hub.dati.lombardia.it/w/ut63-s688/default" target="_blank" rel="noreferrer">Frequentazione stazioni</a><a href="scripts/reproducibility/core/03_s8_peso_punta_mattutina.py">script</a><a href="#dataset">tutte le fonti</a></p>
-        </figure>
-
-        <figure class="figure-card">
-          <h3>8. Quanto cresce in punta e quanto fuori punta?</h3>
-          <div class="plot-frame">
-            <div id="plot-morbida" class="plot-target" role="img" aria-label="Crescita meratese tra punta e morbida"></div>
-            <div class="plot-status">Preparazione grafico interattivo...</div>
-          </div>
-          <p class="chart-lede"><strong>Cosa mostra.</strong> La crescita meratese 2019-2025 è di +4.360 passeggeri/giorno. Di questi, +540 sono nella fascia 7-9 e +3.820 sono nel resto della giornata: quasi nove nuovi passeggeri su dieci arrivano fuori dalla punta mattutina. Il problema quindi non è solo "più pendolari al mattino", ma una domanda quotidiana più larga e continua.</p>
-          <div class="links"><a href="data/processed/crescita_meratese_punta_morbida_2015_2025.csv">Serie CSV</a><a href="data/processed/punta_morbida_meratese_2019_2025.csv">Riepilogo 2019-2025</a><a href="figures/08_crescita_punta_morbida_meratese.png">PNG statico</a></div>
-          <p class="source-links">Fonti del grafico: <a href="https://hub.dati.lombardia.it/widgets/m2u2-frtq" target="_blank" rel="noreferrer">Flussi stazioni</a><a href="https://hub.dati.lombardia.it/w/ut63-s688/default" target="_blank" rel="noreferrer">Frequentazione stazioni</a><a href="scripts/reproducibility/core/03_s8_peso_punta_mattutina.py">script serie</a><a href="scripts/reproducibility/linee_meratese/01_punta_morbida_meratese.py">script riepilogo</a><a href="#dataset">tutte le fonti</a></p>
+          <p class="plot-status" hidden>Caricamento del grafico interattivo…</p>
+          <figcaption>
+            <p class="chart-lede"><strong>Cosa mostra.</strong> La crescita meratese 2019-2025 è di +4.360 passeggeri/giorno. Di questi, +540 sono nella fascia 7-9 e +3.820 sono nel resto della giornata: quasi nove nuovi passeggeri su dieci arrivano fuori dalla punta mattutina. Il problema quindi non è solo "più pendolari al mattino", ma una domanda quotidiana più larga e continua.</p>
+            <div class="links"><a href="data/processed/crescita_meratese_punta_morbida_2015_2025.csv">Serie CSV</a><a href="data/processed/punta_morbida_meratese_2019_2025.csv">Riepilogo 2019-2025</a><a href="figures/08_crescita_punta_morbida_meratese.png">PNG statico</a></div>
+            <p class="source-links">Fonti del grafico: <a href="https://hub.dati.lombardia.it/widgets/m2u2-frtq" target="_blank" rel="noreferrer">Flussi stazioni</a><a href="https://hub.dati.lombardia.it/w/ut63-s688/default" target="_blank" rel="noreferrer">Frequentazione stazioni</a><a href="scripts/reproducibility/core/03_s8_peso_punta_mattutina.py">script serie</a><a href="scripts/reproducibility/linee_meratese/01_punta_morbida_meratese.py">script riepilogo</a><a href="#dataset">tutte le fonti</a></p>
+          </figcaption>
         </figure>
       </div>
+    </section>
+
+    <section id="mappa">
+      <div class="section-head">
+        <h2>Extra: bacini potenziali delle fermate S8</h2>
+        <p>Una lettura territoriale complementare ai grafici di frequentazione: non misura i passeggeri, ma la popolazione raggiungibile dalle fermate.</p>
+      </div>
+      <figure class="figure-card map-card">
+        <div class="map-copy">
+          <p class="chart-lede"><strong>Cosa mostra.</strong> La mappa stima il bacino potenziale delle 9 fermate S8 tra Arcore e Lecco, a piedi o in auto, fino a 15 minuti. È utile per capire dove la domanda può crescere: non solo quante persone usano oggi la linea, ma quante persone vivono abbastanza vicino alle fermate da poterla usare con maggiore facilità se il servizio diventa più attrattivo.</p>
+          <div>
+            <p>Le stazioni di confronto non entrano nei totali S8: servono a delimitare il bacino in modo prudente. Ogni cella di popolazione viene assegnata una sola volta alla stazione più accessibile via rete: se è tra due fermate S8 non viene duplicata, e se è servita meglio da una stazione esterna non entra nel bacino S8 pubblicato.</p>
+            <div class="links">
+              <a href="maps/mappa_isochrone_s8.html">Apri mappa standalone</a>
+              <a href="data/reproducibility/isochrone_s8/sources.csv">Fonti mappa</a>
+              <a href="maps/README.md">Nota riproducibilità</a>
+            </div>
+          </div>
+        </div>
+        <div class="map-frame">
+          <iframe src="maps/mappa_isochrone_s8.html?embed=1" title="Mappa interattiva dei bacini potenziali S8 Arcore-Lecco" loading="lazy"></iframe>
+        </div>
+      </figure>
+      <figure class="figure-card isochrone-static-card">
+        <div class="isochrone-static">
+          <div class="isochrone-static-copy">
+            <h3>Confronto 5, 10 e 15 minuti</h3>
+            <p>La popolazione deriva da WorldPop 2020, una griglia di popolazione residente a circa 100 metri di risoluzione. Ogni cella viene assegnata alla fermata raggiungibile prima via rete, senza duplicare chi sta tra due stazioni.</p>
+          </div>
+          <div class="isochrone-static-frame">
+            <iframe src="maps/mappa_isochrone_s8.html?view=static" title="Confronto 5 10 15 minuti dei bacini potenziali S8" loading="lazy"></iframe>
+          </div>
+        </div>
+      </figure>
     </section>
 
     <section id="metodo">
@@ -281,38 +357,37 @@
       </div>
     </section>
 
-    <section id="mappa">
+    <section id="policy">
       <div class="section-head">
-        <h2>Extra: bacini potenziali delle fermate S8</h2>
-        <p>Una lettura territoriale complementare ai grafici di frequentazione: non misura i passeggeri, ma la popolazione raggiungibile dalle fermate.</p>
+        <h2>Rilevanza istituzionale e di policy</h2>
+        <p>La lettura politica resta separata dall'analisi: qui sono esplicitate le domande che i dati aiutano a porre.</p>
       </div>
-      <figure class="figure-card map-card">
-        <div class="map-copy">
-          <p class="chart-lede"><strong>Cosa mostra.</strong> La mappa stima il bacino potenziale delle 9 fermate S8 tra Arcore e Lecco, a piedi o in auto, fino a 15 minuti. È utile per capire dove la domanda può crescere: non solo quante persone usano oggi la linea, ma quante persone vivono abbastanza vicino alle fermate da poterla usare con maggiore facilità se il servizio diventa più attrattivo.</p>
-          <div>
-            <p>Le stazioni di confronto non entrano nei totali S8: servono a delimitare il bacino in modo prudente. Ogni cella di popolazione viene assegnata una sola volta alla stazione più accessibile via rete: se è tra due fermate S8 non viene duplicata, e se è servita meglio da una stazione esterna non entra nel bacino S8 pubblicato.</p>
-            <div class="links">
-              <a href="maps/mappa_isochrone_s8.html">Apri mappa standalone</a>
-              <a href="data/reproducibility/isochrone_s8/sources.csv">Fonti mappa</a>
-              <a href="maps/README.md">Nota riproducibilità</a>
-            </div>
-          </div>
-        </div>
-        <div class="map-frame">
-          <iframe src="maps/mappa_isochrone_s8.html?embed=1" title="Mappa interattiva dei bacini potenziali S8 Arcore-Lecco" loading="lazy"></iframe>
-        </div>
-      </figure>
-      <figure class="figure-card isochrone-static-card">
-        <div class="isochrone-static">
-          <div class="isochrone-static-copy">
-            <h3>Confronto 5, 10 e 15 minuti</h3>
-            <p>La popolazione deriva da WorldPop 2020, una griglia di popolazione residente a circa 100 metri di risoluzione. Ogni cella viene assegnata alla fermata raggiungibile prima via rete, senza duplicare chi sta tra due stazioni.</p>
-          </div>
-          <div class="isochrone-static-frame">
-            <iframe src="maps/mappa_isochrone_s8.html?view=static" title="Confronto 5 10 15 minuti dei bacini potenziali S8" loading="lazy"></iframe>
-          </div>
-        </div>
-      </figure>
+      <div class="policy-grid">
+        <article class="dataset-card policy-card policy-card--institutions">
+          <h3>La ricerca negli atti del Consiglio regionale</h3>
+          <p>Il 7 maggio 2026 ho presentato a Merate l'analisi dei flussi S8, durante un incontro pubblico al quale partecipava anche il consigliere regionale Gian Mario Fragomeli. Il 9 maggio <a href="https://www.merateonline.it/notizie/156214/trasporto-pubblico-locale-tra-il-passato-e-un-futuro-senza-quot-regia-quot" target="_blank" rel="noopener noreferrer">MerateOnline ha documentato l'incontro</a> e i risultati.</p>
+          <p>Il 16 luglio è stato depositato l'<a href="https://gedasi.consiglio.regione.lombardia.it/dasi/public/0fca6f01-4c2d-4ae8-958d-eafe6992efc8" target="_blank" rel="noopener noreferrer">ODG 2329</a>, sul posto di comunicazione ferroviario a Olgiate Molgora, che riprende i dati sui viaggiatori feriali e sul rilievo della S8 nel confronto nazionale. Il 12 ottobre l'<a href="https://gedasi.consiglio.regione.lombardia.it/dasi/public/fe88d07b-5f83-4546-8a51-6b37fbdd4334/pdf" target="_blank" rel="noopener noreferrer">ODG 3184</a>, dedicato al potenziamento della linea, cita espressamente un'analisi degli open data regionali pubblicata il 7 maggio 2026, relativa ai flussi del 2019–2025, alle stazioni S8 e alla crescita della domanda fuori punta.</p>
+          <p>Gli atti non indicano nominalmente l'autore dell'analisi, ma il riferimento del 12 ottobre coincide per data, periodo e contenuti con la ricerca presentata a Merate. Entrambi gli ordini del giorno sono stati respinti, rispettivamente il 23 luglio e il 21 ottobre 2026. Sullo scambio di Olgiate è stato presentato anche l'<a href="https://gedasi.consiglio.regione.lombardia.it/dasi/public/affe91e2-62c5-4ad3-a160-c4dfb44057c6/pdf" target="_blank" rel="noopener noreferrer">ODG 3190</a> di ottobre, anch'esso respinto. La richiesta infrastrutturale precede questa analisi e non ne viene rivendicata la paternità.</p>
+        </article>
+        <article class="dataset-card policy-card">
+          <h3>Rilevanza per le politiche pubbliche</h3>
+          <p>Questa analisi offre una base empirica trasparente per il dibattito pubblico sulla linea S8 Milano-Lecco. I dati suggeriscono una crescita rilevante della domanda rispetto al 2019, non limitata alla fascia tradizionale 7-9, e indicano che la linea funziona sempre più come infrastruttura ordinaria del territorio meratese.</p>
+          <p>Queste evidenze aprono domande di programmazione su frequenza, affidabilità, capacità, accessibilità alle stazioni e integrazione con autobus, bici e parcheggi.</p>
+        </article>
+        <article class="dataset-card policy-card">
+          <h3>Priorità basate sui dati</h3>
+          <p>I dati indicano che la S8 non dovrebbe essere letta solo come corridoio pendolare del mattino. La crescita distribuita nella giornata rende rilevanti anche servizio fuori punta, connessioni locali, qualità delle stazioni e accessibilità reale per chi vive nel bacino della linea.</p>
+        </article>
+        <article class="dataset-card policy-card">
+          <h3>Interlocuzione istituzionale</h3>
+          <p>L'analisi è entrata nel dibattito pubblico locale e ha supportato discussioni evidence-based su domanda ferroviaria, accessibilità territoriale e programmazione del servizio. In alcuni casi sono stati preparati approfondimenti specifici a livello di stazione per rispondere a domande emerse nelle interlocuzioni locali.</p>
+          <p>Il mio contributo resta tecnico e analitico: dati, metodo, visualizzazioni e interpretazione. Le proposte politiche sono tenute distinte dalla base empirica.</p>
+        </article>
+        <article class="dataset-card policy-card">
+          <h3>Limiti dell'analisi</h3>
+          <p>Questa analisi non misura direttamente sovraffollamento, domanda repressa, qualità operativa o effetto causale di specifiche modifiche d'orario. Serve a informare la discussione pubblica e le domande istituzionali, non a sostituire la programmazione operativa o i dati interni di gestori e autorità regionali.</p>
+        </article>
+      </div>
     </section>
 
     <section id="dataset">
@@ -360,7 +435,9 @@
   </main>
 
   <footer class="shell footer">
-    <div>© <span id="year"></span> Simone Ghezzi Colombo · Analisi su dati Regione Lombardia, Trenord e fonti indicate nei dataset.</div>
+    <div>© <span id="year">2026</span> Simone Ghezzi Colombo · Analisi su dati Regione Lombardia, Trenord e fonti indicate nei dataset.</div>
+    <a href="https://github.com/simoneghezzicolombo/s8-analisi" target="_blank" rel="noreferrer">GitHub</a>
+    <a href="https://simoneghezzicolombo.github.io/#projects">Portfolio</a>
   </footer>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
