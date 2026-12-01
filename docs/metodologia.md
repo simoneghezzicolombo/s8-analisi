@@ -95,6 +95,16 @@ Per ogni stazione:
 
 Questa scomposizione serve a distinguere la crescita pendolare classica dalla crescita distribuita fuori dalla punta mattutina.
 
+## Discontinuità metodologica nelle rilevazioni
+
+La [Relazione sul sistema dei trasporti in Lombardia e sul servizio ferroviario regionale, edizione 2022-2023 (DGR XII/2873 del 29 luglio 2024, pp. 96-97)](https://www.regione.lombardia.it/giunta/sedute-e-delibere/delibera-2873-legislatura-12) documenta l'introduzione progressiva, a partire da marzo 2023, dei sistemi automatici di conteggio dei passeggeri (APC), mantenendo le rilevazioni manuali come supporto.
+
+Regione Lombardia raccomanda cautela nel confronto diretto tra i conteggi effettuati prima e dopo tale transizione.
+
+La crescita della frequentazione osservata sulla S8 (+57,7%) e nelle quattro stazioni del Meratese (+94,4%) tra il 2019 e il 2025 deve pertanto essere interpretata considerando una possibile discontinuità nel processo di misurazione.
+
+L'entità dell'effetto metodologico e la sua eventuale eterogeneità tra le diverse linee ferroviarie non sono al momento quantificate. Le variazioni osservate non possono quindi essere attribuite integralmente a cambiamenti effettivi della domanda senza ulteriori verifiche.
+
 ## Limiti interpretativi
 
 - I dati derivano da campagne di frequentazione, non da conteggi continui giornalieri.

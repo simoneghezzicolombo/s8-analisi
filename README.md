@@ -75,6 +75,7 @@ Le fonti principali sono:
 - Regione Lombardia, dati di frequentazione delle linee del servizio ferroviario regionale;
 - Regione Lombardia, flussi delle stazioni ferroviarie;
 - Regione Lombardia, frequentazione delle stazioni del servizio ferroviario regionale;
+- Regione Lombardia, [Relazione sul sistema dei trasporti in Lombardia e sul servizio ferroviario regionale, edizione 2022-2023 (DGR XII/2873 del 29 luglio 2024)](https://www.regione.lombardia.it/giunta/sedute-e-delibere/delibera-2873-legislatura-12), pp. 96-97;
 - comunicati, relazioni e dati Trenord;
 - per i confronti nazionali e metropolitani: fonti indicate nei dataset dedicati.
 
