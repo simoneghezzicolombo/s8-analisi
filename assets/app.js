@@ -261,7 +261,7 @@ function endLabelAnnotations(items, options = {}) {
       xanchor: "left",
       yanchor: "middle",
       align: "left",
-      font: { size: options.fontSize ?? 12, color: item.color || COLORS.text },
+      font: { size: options.fontSize ?? 12, color: COLORS.text },
       bgcolor: options.bgcolor ?? "rgba(255,255,255,0.88)",
       bordercolor: item.color || COLORS.grid,
       borderwidth: options.borderWidth ?? 0.8,
@@ -417,7 +417,7 @@ async function chartMetro() {
     xanchor: "left",
     yanchor: "middle",
     align: "left",
-    font: { size: isMobile() ? 10 : 11, color: d.servizio.includes("S8") ? COLORS.s8Strong : COLORS.muted }
+    font: { size: isMobile() ? 10 : 11, color: d.servizio.includes("S8") ? COLORS.s8Strong : COLORS.text }
   }));
   return render("plot-metro", [{
     type: "bar",
@@ -544,7 +544,7 @@ async function chartScatter() {
       showarrow: false,
       xanchor: "left",
       yanchor: "middle",
-      font: { size: d.IsMeratese ? 12 : 10.5, color: d.IsMeratese ? (COLORS.meratese[d.Label] || COLORS.s8Strong) : "#69777d" },
+      font: { size: d.IsMeratese ? 12 : 10.5, color: COLORS.text },
       bgcolor: "rgba(255,255,255,0.88)",
       bordercolor: d.IsMeratese ? (COLORS.meratese[d.Label] || COLORS.s8Strong) : "#ccd7d9",
       borderwidth: 0.8,
@@ -652,7 +652,7 @@ async function chartMorbida() {
       name: "Fuori 7-9",
       x: rowsPlot.map((d) => d.morbida),
       y,
-      marker: { color: COLORS.s8Soft },
+      marker: { color: COLORS.s8, line: { color: COLORS.s8Strong, width: 1 } },
       customdata: rowsPlot.map((d) => [d.totale, d.morbida / d.totale * 100]),
       hovertemplate: "<b>%{y}</b><br>Crescita fuori 7-9: %{x:+,.0f}<br>Quota fuori punta: %{customdata[1]:.1f}%<br>Crescita totale: %{customdata[0]:+,.0f}<extra></extra>"
     }
@@ -717,7 +717,7 @@ function initCharts() {
 
 function syncPageLinks() {
   const hash = location.hash;
-  document.querySelectorAll(".report-index a, .figure-index a").forEach((link) => {
+  document.querySelectorAll(".quick-nav a, .report-index a, .figure-index a").forEach((link) => {
     if (link.hash === hash) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   });
@@ -759,6 +759,14 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 
 const S8_TRANSLATIONS = [
+  ["Vai a una sezione del rapporto", "Jump to a report section"],
+  ["Dati e fonti", "Data and sources"],
+  ["La S8 in cifre", "S8 in figures"],
+  ["Viaggiatori feriali sulla S8, 2025 rispetto al 2019", "Weekday passengers on the S8, 2025 compared with 2019"],
+  ["Passeggeri annui stimati sull’intera linea S8", "Estimated annual passengers on the full S8 line"],
+  ["Aumento dei viaggiatori nelle quattro stazioni del Meratese, 2019–2025", "Ridership growth at the four Meratese stations, 2019–2025"],
+  ["Crescita nel Meratese avvenuta fuori dalla fascia 7–9", "Share of Meratese growth outside the 7–9 a.m. peak"],
+  ["Materiali dell’analisi", "Analysis resources"],
   ["Linee suburbane Trenord, indice 2019=100", "Trenord suburban lines, index with 2019 as baseline"],
   ["Variazione assoluta linee suburbane 2025-2024", "Absolute change in suburban rail ridership from 2024 to 2025"],
   ["Top 20 linee ferroviarie locali in Italia", "Top 20 local railway lines in Italy"],
